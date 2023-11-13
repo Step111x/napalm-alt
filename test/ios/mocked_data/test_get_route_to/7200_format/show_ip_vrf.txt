@@ -1,2 +1,0 @@
-  Name                             Default RD          Interfaces
-  TEST                             <not set>

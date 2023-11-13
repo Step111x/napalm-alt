@@ -1,7 +1,0 @@
-{
-    "exception": "napalm.nxapi_plumbing.errors.NXAPICommandError",
-    "kwargs": {
-        "command": "show ipv6 interface",
-        "message": ""
-    }
-}
