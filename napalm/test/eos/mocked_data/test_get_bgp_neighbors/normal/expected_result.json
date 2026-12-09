@@ -1,0 +1,91 @@
+{
+  "global": {
+    "peers": {
+      "10.0.0.1": {
+        "local_as": 65001,
+        "remote_as": 65002,
+        "remote_id": "192.168.0.1",
+        "is_up": true,
+        "is_enabled": true,
+        "description": "",
+        "uptime": 121,
+        "address_family": {
+          "ipv4": {
+            "received_prefixes": 3,
+            "accepted_prefixes": 3,
+            "sent_prefixes": 4
+          },
+          "ipv6": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 0
+          }
+        }
+      },
+      "10.0.0.3": {
+        "local_as": 65001,
+        "remote_as": 65003,
+        "remote_id": "0.0.0.0",
+        "is_up": false,
+        "is_enabled": true,
+        "description": "",
+        "uptime": -1,
+        "address_family": {
+          "ipv4": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 0
+          },
+          "ipv6": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 0
+          }
+        }
+      },
+      "2001:fb8:100::2": {
+        "local_as": 65001,
+        "remote_as": 65002,
+        "remote_id": "192.168.0.1",
+        "is_up": true,
+        "is_enabled": true,
+        "description": "",
+        "uptime": 165,
+        "address_family": {
+          "ipv4": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 0
+          },
+          "ipv6": {
+            "received_prefixes": 3,
+            "accepted_prefixes": 3,
+            "sent_prefixes": 4
+          }
+        }
+      },
+      "2001:fb8:200::2": {
+        "local_as": 65001,
+        "remote_as": 65003,
+        "remote_id": "192.168.0.2",
+        "is_up": true,
+        "is_enabled": true,
+        "description": "",
+        "uptime": 165,
+        "address_family": {
+          "ipv4": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 0
+          },
+          "ipv6": {
+            "received_prefixes": 0,
+            "accepted_prefixes": 0,
+            "sent_prefixes": 5
+          }
+        }
+      }
+    },
+    "router_id": "192.168.0.0"
+  }
+}

@@ -1,0 +1,120 @@
+diff --git a/napalm/base/test/conftest.py b/napalm/base/test/conftest.py
+index 42adf2c..d8f737e 100644
+--- a/napalm/base/test/conftest.py
++++ b/napalm/base/test/conftest.py
+@@ -28,9 +28,10 @@ def set_device_parameters(request):
+     request.cls.device.open()
+ 
+ 
+-def pytest_generate_tests(metafunc, basefile):
++def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+     if metafunc.function.__dict__.get("build_test_cases", False):
++        basefile = str(metafunc.definition.fspath)
+         path = os.path.join(os.path.dirname(basefile), "mocked_data", metafunc.function.__name__)
+ 
+         if os.path.exists(path):
+diff --git a/test/eos/conftest.py b/test/eos/conftest.py
+index 950fcc7..d6d7581 100644
+--- a/test/eos/conftest.py
++++ b/test/eos/conftest.py
+@@ -27,7 +27,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedEOSDriver(eos.EOSDriver):
+diff --git a/test/eos_ssh/conftest.py b/test/eos_ssh/conftest.py
+index e723d63..d18bd7c 100644
+--- a/test/eos_ssh/conftest.py
++++ b/test/eos_ssh/conftest.py
+@@ -28,7 +28,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedEOSDriver(eos.EOSDriver):
+diff --git a/test/ios/conftest.py b/test/ios/conftest.py
+index 7bf92a1..f0f5aee 100644
+--- a/test/ios/conftest.py
++++ b/test/ios/conftest.py
+@@ -26,7 +26,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedIOSDriver(ios.IOSDriver):
+diff --git a/test/iosxr/conftest.py b/test/iosxr/conftest.py
+index 5e318ec..0bb54e8 100644
+--- a/test/iosxr/conftest.py
++++ b/test/iosxr/conftest.py
+@@ -26,7 +26,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedIOSXRDriver(iosxr.IOSXRDriver):
+diff --git a/test/iosxr_netconf/conftest.py b/test/iosxr_netconf/conftest.py
+index f1c1f15..041b96c 100644
+--- a/test/iosxr_netconf/conftest.py
++++ b/test/iosxr_netconf/conftest.py
+@@ -26,7 +26,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedIOSXRNETCONFDriver(iosxr_netconf.IOSXRNETCONFDriver):
+diff --git a/test/junos/conftest.py b/test/junos/conftest.py
+index 58632f2..c3008d8 100644
+--- a/test/junos/conftest.py
++++ b/test/junos/conftest.py
+@@ -31,7 +31,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedJunOSDriver(junos.JunOSDriver):
+diff --git a/test/nxos/conftest.py b/test/nxos/conftest.py
+index 931cd3c..d19d31e 100644
+--- a/test/nxos/conftest.py
++++ b/test/nxos/conftest.py
+@@ -26,7 +26,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedNXOSDriver(nxos.NXOSDriver):
+diff --git a/test/nxos_ssh/conftest.py b/test/nxos_ssh/conftest.py
+index a0e836e..8fad188 100644
+--- a/test/nxos_ssh/conftest.py
++++ b/test/nxos_ssh/conftest.py
+@@ -25,7 +25,7 @@ def set_device_parameters(request):
+ 
+ def pytest_generate_tests(metafunc):
+     """Generate test cases dynamically."""
+-    parent_conftest.pytest_generate_tests(metafunc, __file__)
++    parent_conftest.pytest_generate_tests(metafunc)
+ 
+ 
+ class PatchedNXOSSSHDriver(nxos_ssh.NXOSSSHDriver):

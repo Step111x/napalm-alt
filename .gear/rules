@@ -1,2 +1,2 @@
-tar: @version@:. name=napalm-@version@ base=napalm-@version@
+tar: napalm name=napalm-@version@ base=napalm-@version@
 copy?: .gear/*.patch

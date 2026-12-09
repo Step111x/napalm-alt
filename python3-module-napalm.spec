@@ -3,7 +3,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 5.1.0
+Version: 5.2.0
 Release: alt1
 
 Summary: Network Automation and Programmability Abstraction Layer with Multivendor support
@@ -12,8 +12,7 @@ Group:   Development/Python3
 URL:     https://github.com/napalm-automation/napalm
 
 BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-setuptools
-BuildRequires: python3-module-wheel
+BuildRequires: python3(uv_build)
 
 %if_with check
 BuildRequires: python3-module-pytest
@@ -39,6 +38,7 @@ BuildArch: noarch
 
 Source: %pypi_name-%version.tar
 Patch1: fix-broken-imports.patch
+Patch2: fix-pytest9.patch
 
 %description
 NAPALM (Network Automation and Programmability Abstraction Layer withi
@@ -48,6 +48,8 @@ interact with different router vendor devices using a unified API.
 %prep
 %setup -n %pypi_name-%version
 %patch1 -p1
+%patch2 -p1
+%{__sed} -i 's|^version = .*|version = "%version"|' pyproject.toml
 
 %build
 %pyproject_build
@@ -69,6 +71,9 @@ rm -fr test/junos/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 08 2026 Step <fischevsm@altlinux.org> 5.2.0-alt1
+- New 5.2.0 version.
+
 * Mon Jul 27 2026 Alexander Burmatov <thatman@altlinux.org> 5.1.0-alt1
 - New 5.1.0 version.
 
